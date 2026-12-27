@@ -65,3 +65,11 @@ print(f"  Bash 占比   {st.correlation([r['bash'] / r['all_tool_calls'] for r i
 
 one = [r for r in pick(ON, "max") if r["human_prompts"] <= 1]
 print(f"\n只发过一句话的 max 会话 {len(one)} 个，跑满 90 分钟的 {sum(r['minutes'] >= 90 for r in one)} 个，中位 {med(r['minutes'] for r in one):.0f} 分钟")
+
+print("\n派过 subagent 的会话比例（另一批会话：人直接对话的，按关键词从 11 月到 12 月的记录里抽）")
+with (Path(__file__).parent / "subagent_by_model.csv").open() as f:
+    era = [(r["model"], int(r["used_subagent"]), int(r["used_subagent_beyond_review"])) for r in csv.DictReader(f)]
+for m in ("opus-5-5", "opus-5-6"):
+    v = [u for k, u, _ in era if k == m]
+    x = [u for k, _, u in era if k == m]
+    print(f"  {m}  {len(v)} 个里 {sum(v)} 个，{sum(v) / len(v):.0%}；去掉复核类的派发，{sum(x) / len(x):.0%}")

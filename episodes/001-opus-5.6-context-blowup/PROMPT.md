@@ -6,7 +6,7 @@
 请帮我看懂一篇文章，再检查我的 Claude Code 有没有同样的问题。
 
 仓库在这里。先读 AGENTS.md，再按里面的步骤做第 1 集：
-https://github.com/byfandao/how-i-use-claude
+https://github.com/byfandao/how-i-use-ai
 打不开就直接告诉我，不要凭印象编内容。
 
 1. 先只读，不改任何东西。用大白话告诉我：这一集讲了什么，哪些地方作者自己说还没证实。

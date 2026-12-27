@@ -42,7 +42,7 @@
 
 - 把 [CLAUDE.snippet.md](CLAUDE.snippet.md) 的内容并进用户的 `CLAUDE.md`。和原来的规则冲突时，先问用户听哪条。
 - 在 `env` 里加 `"CLAUDE_CODE_SUBAGENT_EFFORT": "medium"`，subagent 就不跟着主会话开 max（要 2.1.315 或更新的版本）。
-- 影响：subagent 会多用一些 token，主会话的上下文涨得慢。
+- 影响：subagent 会多用一些 token，主会话的上下文涨得慢。小活不要派，派了反而更贵更慢，这也是官方让它少派的原因。
 - 撤回：删掉加进去的段落和这一行。
 - 告诉用户：写了规则，模型也不一定听。要紧的活，直接在话里说「派 subagent 去查」。
 
@@ -61,6 +61,7 @@
 
 ## 还没证实的，不要说成定论
 
+- 用户问「官方是不是对的」：小活是对的，见 README「那官方有没有道理」。大活我们没有做过同一道题的对照实验。
 - 改完能省多少上下文、会不会少想：只有一次 max 实测，不是同一道题的对照实验。旧版 Claude Code 里没有 Bash First 的 21 个会话，每步写出的 token 反而少一半，原因分不清。
 - 写进 `CLAUDE.md` 能让它多派多少次 subagent：那次实测里它一次都没派。
 - [experimental/](experimental/) 里的 hook：没有证实有效，不要主动推荐安装。
