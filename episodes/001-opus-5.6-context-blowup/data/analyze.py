@@ -33,6 +33,7 @@ def show(name, rows):
     print(f"  派过 subagent 的会话 {sum(r['agent'] > 0 for r in rows)}，共 {sum(r['agent'] for r in rows):.0f} 次 / {calls:.0f} 次调用")
     print(f"  每步上下文增量中位   {med(r['context_growth'] / r['steps'] for r in long_rows):,.0f} token")
     print(f"  峰值上下文中位       {med(r['peak_context'] for r in rows):,.0f}")
+    print(f"  冲过 90 万的会话     {sum(r['peak_context'] >= 9e5 for r in rows)}")
     print(f"  触发自动压缩的会话   {sum(r['compactions'] > 0 for r in rows)}")
     half = [r["minutes_to_500k"] for r in rows if r["minutes_to_500k"]]
     print(f"  步数中位             {med(r['steps'] for r in rows):g}")
@@ -64,7 +65,7 @@ print(f"  主会话步数  {st.correlation([r['steps'] for r in base], peak):.2f
 print(f"  Bash 占比   {st.correlation([r['bash'] / r['all_tool_calls'] for r in base], peak):.2f}")
 
 one = [r for r in pick(ON, "max") if r["human_prompts"] <= 1]
-print(f"\n只发过一句话的 max 会话 {len(one)} 个，跑满 90 分钟的 {sum(r['minutes'] >= 90 for r in one)} 个，中位 {med(r['minutes'] for r in one):.0f} 分钟")
+print(f"\n只发过一句话的 max 会话 {len(one)} 个，跑满 60 分钟的 {sum(r['minutes'] >= 60 for r in one)} 个，跑满 90 分钟的 {sum(r['minutes'] >= 90 for r in one)} 个，中位 {med(r['minutes'] for r in one):.0f} 分钟")
 
 print("\n派过 subagent 的会话比例（另一批会话：人直接对话的，按关键词从 11 月到 12 月的记录里抽）")
 with (Path(__file__).parent / "subagent_by_model.csv").open() as f:
