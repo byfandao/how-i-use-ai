@@ -21,7 +21,7 @@
 
 | 集 | 讲什么 | 你的 AI 会帮你查 | 核对到 |
 |---|---|---|---|
-| 1 | [Opus 5.6 干活干到失忆](episodes/001-opus-5.6-context-blowup/) | 有没有被塞 Bash First（bypass 和 auto 模式都会），派没派过 subagent，上下文冲到多高 | Claude Code 2.1.358 |
+| 1 | [Opus 5.6 干活干到失忆（附解决方案）](episodes/001-opus-5.6-context-blowup/) | 有没有被塞 Bash First（bypass 和 auto 模式都会），派没派过 subagent，上下文冲到多高 | Claude Code 2.1.358 |
 
 ## 这里的规矩
 
