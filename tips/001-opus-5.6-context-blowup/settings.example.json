@@ -1,0 +1,6 @@
+{
+  "env": {
+    "CLAUDE_CODE_THRIFTY_SONIC": "0",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "medium"
+  }
+}
