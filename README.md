@@ -39,6 +39,10 @@
 
 我们提供付费的企业 AI 培训，目标是让你的企业提速 100 倍。
 
+## 致谢
+
+感谢 [LINUX DO](https://linux.do) 社区。
+
 ## License
 
 [MIT](LICENSE)
