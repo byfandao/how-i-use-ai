@@ -1,37 +1,43 @@
 # how-i-use-claude
 
-我是饭导，卖五常大米的，每天用 Claude Code 干活。
+**把这个仓库丢给你的 AI，让它帮你把 Claude 用得更好。**
 
-这里放我们用 Claude 踩过的坑：查到了什么，数据是多少，设置改了哪里。每一篇都带一段提示词，你可以直接复制给自己的 AI，让它看看你有没有同样的问题。
+我是饭导，卖五常大米的，每天用 Claude Code 干活。这里一集讲一件我们真实碰到的事：出了什么问题，数据是多少，怎么查，怎么改。
 
-*Real problems we hit running Claude Code every day, with the data, the fix, and a prompt your own agent can run. Written in Chinese.*
+*Hand this repo to your AI agent. It reads the episode, checks your own Claude Code setup (read-only), and suggests fixes for you to approve. Written in Chinese; your agent will answer in your language.*
+
+## 怎么用
+
+复制这段，发给你的 Claude Code，别的 AI 编程工具也行：
+
+```text
+读一下 https://github.com/byfandao/how-i-use-claude 里的 AGENTS.md，按里面的步骤检查我平时怎么用 Claude。
+先只看不改，用大白话告诉我有没有问题。要改什么，等我同意再动手。
+```
+
+它会先读懂那一集，再只读检查你的电脑，告诉你有没有同样的问题。你同意了，它才会改。
 
 ## 目录
 
-| # | 问题 | 结论 | 最后核对 |
+| 集 | 讲什么 | 你的 AI 会帮你查 | 核对到 |
 |---|---|---|---|
-| 001 | [Opus 5.6 什么活都自己干，干到失忆](tips/001-opus-5.6-context-blowup/) | 它几乎不派 subagent，上下文全堆在主会话里。Bash First 该关，但只关它不够 | Claude Code 2.1.358 |
-
-## 一分钟自查
-
-只读你本机的会话记录，不联网，不改文件：
-
-```bash
-git clone https://github.com/byfandao/how-i-use-claude
-python3 how-i-use-claude/tips/001-opus-5.6-context-blowup/check.py
-```
-
-它会告诉你：多少会话被注入了 Bash First，派过几次 subagent，上下文最高到多少，压缩过几次。
+| 1 | [Opus 5.6 什么活都自己干，干到失忆](episodes/001-opus-5.6-context-blowup/) | 有没有被塞 Bash First（bypass 和 auto 模式都会），派没派过 subagent，上下文冲到多高 | Claude Code 2.1.358 |
 
 ## 这里的规矩
 
-- 没证实的写明没证实。
+- 没证实的，写明没证实。
 - 数据能公开的都公开，附上重算的脚本。
-- Claude Code 更新很快，每篇都写明核对到哪个版本。过期了欢迎提 issue。
+- Claude Code 更新很快，每一集都写明核对到哪个版本。过期了，欢迎提 issue。
 
 文章大多是 AI 写的，数据来自我们自己的机器。
 
-X：[@byfandao](https://x.com/byfandao)
+## 支持我们
+
+非常感谢你使用我的项目。如果可以，希望你能给我们点一个 star。
+
+如果你想获得付费的更进一步支持，也可以随时通过所有平台联系我：X [@byfandao](https://x.com/byfandao)，公众号、抖音、小红书、视频号搜「饭导」，网站 [ceo.fandao.dev](https://ceo.fandao.dev)。
+
+我们提供付费的企业 AI 培训，承诺让你的企业提速 100 倍。
 
 ## License
 

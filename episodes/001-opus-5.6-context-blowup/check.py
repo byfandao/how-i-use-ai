@@ -21,7 +21,7 @@ def scan(path):
     tools, models, versions = Counter(), Counter(), Counter()
     seen, tool_ids = set(), set()
     peak = compactions = 0
-    bash_first = False
+    bash_first = bypass = False
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             try:
@@ -35,7 +35,9 @@ def scan(path):
             kind = row.get("type")
             if kind == "attachment":
                 a = row.get("attachment") or {}
-                bash_first |= a.get("type") == "auto_mode" and a.get("bashFirst") is True
+                # auto 和 bypass permissions 两种模式都会塞，bypass 字段标明是不是后者
+                if a.get("type") == "auto_mode" and a.get("bashFirst") is True:
+                    bash_first, bypass = True, bypass or a.get("bypass") is True
             elif kind == "system" and row.get("subtype") == "compact_boundary":
                 compactions += 1
             elif kind == "assistant":
@@ -59,7 +61,7 @@ def scan(path):
         "model": models.most_common(1)[0][0],
         "version": versions.most_common(1)[0][0] if versions else "?",
         "steps": len(seen), "peak": peak, "compactions": compactions,
-        "bash_first": bash_first, "calls": sum(tools.values()),
+        "bash_first": bash_first, "bypass": bypass, "calls": sum(tools.values()),
         "bash": tools["Bash"], "read": tools["Read"], "agent": tools["Agent"] + tools["Task"],
     }
 
@@ -90,7 +92,8 @@ def main():
         g = [r for r in rows if r["model"] == model]
         calls = sum(r["calls"] for r in g)
         print(f"\n{model}：{len(g)} 个会话")
-        print(f"  被注入 Bash First      {sum(r['bash_first'] for r in g)} 个")
+        hit = [r for r in g if r["bash_first"]]
+        print(f"  被注入 Bash First      {len(hit)} 个（其中 bypass permissions 模式 {sum(r['bypass'] for r in hit)} 个）")
         print(f"  Bash 占工具调用        {sum(r['bash'] for r in g) / calls:.0%}")
         print(f"  Read 中位次数          {st.median(r['read'] for r in g):g}")
         print(f"  派过 subagent          {sum(r['agent'] > 0 for r in g)} 个")

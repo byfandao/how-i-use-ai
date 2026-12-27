@@ -12,6 +12,7 @@ ROWS = [
     for r in csv.DictReader((Path(__file__).parent / "sessions.csv").open())
 ]
 ON, OLD, O55 = "opus-5.6_bash-first", "opus-5.6_no-injection", "opus-5.5_bash-first"
+OFF = "opus-5.6_bash-first-off"  # 改完以后的那一次 max 实测，只有 1 个会话
 
 
 def pick(group, effort=None):
@@ -33,12 +34,17 @@ def show(name, rows):
     print(f"  每步上下文增量中位   {med(r['context_growth'] / r['steps'] for r in long_rows):,.0f} token")
     print(f"  峰值上下文中位       {med(r['peak_context'] for r in rows):,.0f}")
     print(f"  触发自动压缩的会话   {sum(r['compactions'] > 0 for r in rows)}")
+    half = [r["minutes_to_500k"] for r in rows if r["minutes_to_500k"]]
+    print(f"  步数中位             {med(r['steps'] for r in rows):g}")
+    print(f"  每步写出 token 中位  {med(r['output_tokens'] / r['steps'] for r in long_rows):,.0f}")
+    print(f"  冲到 50 万的会话     {len(half)} 个，用时中位 {med(half):.0f} 分钟")
 
 
 show("Opus 5.6 max，有 Bash First", pick(ON, "max"))
 show("Opus 5.6 max，没有 Bash First", pick(OLD, "max"))
 show("Opus 5.6 全部档位，有 Bash First", pick(ON))
-show("Opus 5.5", pick(O55))
+show("Opus 5.5 max，有 Bash First", pick(O55, "max"))
+show("Opus 5.6 max，关掉 Bash First 以后的一次实测", pick(OFF, "max"))
 
 print("\n按 effort 看峰值上下文中位（Opus 5.6，有 Bash First）")
 for e in ("medium", "high", "xhigh", "max"):
