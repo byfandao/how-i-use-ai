@@ -1,43 +1,45 @@
 # how-i-use-ai
 
-**饭导使用 AI 教程。把这个仓库丢给你的 AI，让它帮你把 AI 用得更好。**
+**别自己啃长文了。**
 
-我是饭导，卖五常大米的，每天用 AI 干活。这里一集讲一件我们真实碰到的事：出了什么问题，数据是多少，怎么查，怎么改。
+把这个仓库直接丢给你的 Claude Code 或 Codex，让它先只读查一遍你电脑上最近 14 天的真实会话——中没中招、数据长什么样、该改哪儿，查完用大白话报给你，你点头它才动手。
 
-*Hand this repo to your AI agent. It reads the episode, checks your own setup (read-only), and suggests fixes for you to approve. Written in Chinese; your agent will answer in your language.*
+一集只拆一个坑，全是我们每天重度用 AI 实打实踩出来的：出了什么毛病、抓包和统计数字是多少、怎么查、怎么治。
 
-## 怎么用
+*Drop this repo link into Claude Code or Codex. Your agent reads the episode, runs a read-only check on your local sessions, and explains what to fix in plain language—touching nothing until you approve.*
 
-复制这段，发给你的 AI（Claude Code、Codex 都行，只要它能读你电脑上的文件）：
+## 复制这段，直接甩给你的 AI
+
+Claude Code、Codex，或者任何能读你本地文件的 AI 编程工具都能用：
 
 ```text
-读一下 https://github.com/byfandao/how-i-use-ai 里的 AGENTS.md，按里面的步骤检查我平时怎么用 AI。
-先只看不改，用大白话告诉我有没有问题。要改什么，等我同意再动手。
+读一下 https://github.com/byfandao/how-i-use-ai 里的 AGENTS.md，按步骤检查我本机最近 14 天的 AI 会话。
+先只读不改：用大白话告诉我中没中招、真实数据是多少。要改哪里、怎么撤回，等我点头再动手。
 ```
-
-它会先读懂那一集，再只读检查你的电脑，告诉你有没有同样的问题。你同意了，它才会改。
 
 ## 目录
 
-| 集 | 讲什么 | 你的 AI 会帮你查 | 核对到 |
+| 集 | 踩坑问题 | 你的 AI 会帮你查什么 | 核对到 |
 |---|---|---|---|
-| 1 | [Opus 5.6 干活干到失忆（附解决方案）](episodes/001-opus-5.6-context-blowup/) | 有没有被塞 Bash First（bypass 和 auto 模式都会），派没派过 subagent，上下文冲到多高 | Claude Code 2.1.358 |
+| 1 | [Opus 5.6 干活干到失忆（附解决方案）](episodes/001-opus-5.6-context-blowup/) | 有没有被暗塞 `Bash First`（`bypass` 和 `auto` 模式都会中招）、派过几次 `subagent`、上下文冲到多高、自动压缩失忆过几次 | Claude Code 2.1.358 |
 
-## 这里的规矩
+## 这个仓库的三条规矩
 
-- 没证实的，写明没证实。
-- 数据能公开的都公开，附上重算的脚本。
-- AI 工具更新很快，每一集都写明核对到哪个版本。过期了，欢迎提 issue。
+- **真数据配重算脚本**：数字全来自我们自己电脑上的真实会话，脱敏数据和重算脚本都在仓库里。不用光听我说，让你的 AI 当场算一遍。
+- **没证实的绝不往定论里掺水**：单次实测、个人习惯、还没跑通的实验性方案，文里全部单列出来说清楚。
+- **标死核对版本号**：AI 工具几天一变，每集都会写清核对到哪个版本。新版变了，欢迎直接提 issue。
 
-文章大多是 AI 写的，数据来自我们自己的机器。
+## 联系饭导
 
-## 支持我们
+要是帮你省下了钱和时间，顺手点个 Star，更下一集时不迷路。
 
-非常感谢你使用我的项目。如果可以，希望你能给我们点一个 star。
+找饭导，或者约付费的企业 AI 培训（目标就一个：让你的企业提速 100 倍）：
 
-如果你想获得付费的更进一步支持，也可以随时通过所有平台联系我：X [@byfandao](https://x.com/byfandao)，公众号、抖音、小红书、视频号搜「饭导」，网站 [ceo.fandao.dev](https://ceo.fandao.dev)。
+- 个人站：[fandao.dev](https://fandao.dev)
+- X：[@byfandao](https://x.com/byfandao)
+- 公众号 / 抖音 / 小红书 / 视频号：搜「**饭导**」
 
-我们提供付费的企业 AI 培训，目标是让你的企业提速 100 倍。
+*注：仓内文章借 AI 润过色，但抓包取证、拆包核对和本机会话统计全是真人实测核出来的。*
 
 ## 致谢
 
